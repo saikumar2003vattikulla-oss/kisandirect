@@ -1,0 +1,31 @@
+# Copy this file to terraform.tfvars and fill in your real values.
+# NEVER commit terraform.tfvars with sensitive or personal IPs if your repo is public.
+
+aws_region            = "ap-south-1"
+project_name          = "kisandirect"
+environment           = "prod"
+
+# Replace with your own static public IPv4 address + /32 (check via https://checkip.amazonaws.com)
+admin_vpn_client_cidr = "203.0.113.10/32"
+
+# Optional: add your ACM certificate ARN in ap-south-1 to enable HTTPS (443) + HTTP->HTTPS redirect
+acm_certificate_arn   = ""
+
+# Optional: existing EC2 Key Pair name in ap-south-1 (leave empty to use SSM Session Manager)
+ec2_key_pair_name     = ""
+
+asg_min_size          = 2
+asg_max_size          = 4
+asg_desired_capacity  = 2
+
+# Database & Redis sizing (private subnets only)
+db_instance_class     = "db.t3.micro"
+db_multi_az           = false
+redis_node_type       = "cache.t3.micro"
+
+# Step 1: apply with deploy_from_ecr = false (creates VPC, ALB, VPN, RDS, Redis, ECR, Secrets)
+# Step 2: run .\push-to-ecr.ps1 to push Docker images to ECR
+# Step 3: flip deploy_from_ecr = true and run terraform apply to deploy live containers
+deploy_from_ecr       = false
+image_tag             = "latest"
+enable_mock_otp       = false

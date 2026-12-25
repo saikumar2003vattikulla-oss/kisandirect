@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+infra/terraform.tfvars
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform/
+infra/.terraform.lock.hcl
+
+# Node & Java builds
+frontend/node_modules/
+frontend/.next/
+backend/target/

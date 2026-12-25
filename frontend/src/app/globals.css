@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --brand: #14532d;
+  --brand-hover: #166534;
+  --accent: #ea580c;
+  --accent-soft: #fff7ed;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Large accessible range slider thumb for rural touch devices */
+input[type="range"] {
+  accent-color: #14532d;
+  height: 8px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
