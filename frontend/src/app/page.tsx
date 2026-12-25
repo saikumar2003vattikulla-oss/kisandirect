@@ -246,7 +246,7 @@ function HomePageContent() {
           <div>
             <p className="font-bold">Could not load live listings</p>
             <p className="text-sm text-amber-800">
-              {error}. Ensure the backend API (`http://localhost:8080`) is running via `docker-compose up`.
+              {error}. Please check your connection or try again in a moment.
             </p>
           </div>
           <button
