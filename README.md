@@ -22,15 +22,17 @@ docker-compose up --build
 - **Backend API:** http://localhost:8080/api/v1
 - **Swagger / OpenAPI:** http://localhost:8080/swagger-ui.html
 
-## Demo Accounts (Seed Data, OTP: `123456`)
-| Role | Name | Mobile | Location |
-|------|------|--------|----------|
-| FARMER | Ramesh Reddy | `9848011111` | Medchal, Telangana |
-| FARMER | Lakshmi Devi | `9848022222` | Tenali, Guntur, AP |
-| FARMER | Venkatesh Naidu | `9848033333` | Vijayawada, AP |
-| END_USER | Priya Sharma | `9000011111` | Banjara Hills, Hyderabad |
-| RETAILER | Balaji Fresh Mart | `9000022222` | Gachibowli, Hyderabad |
-| ADMIN | KisanDirect Admin | `9999900000` | Hyderabad |
+## Admin Setup (Real Account)
+Set `BOOTSTRAP_ADMIN_PHONE` in `.env` (or Render/AWS Secrets Manager) to your real mobile number (e.g., `+919876543210`). When that number signs up/signs in via OTP, it is automatically granted the `ADMIN` role to verify farmers and moderate complaints.
+
+No static demo users, products, orders, or reviews remain in the database (`V3__remove_demo_data.sql` removes all initial sample rows).
+
+## External Provider Keys (For Full Production)
+Plug your real API keys into `.env` / cloud env vars and replace the mock adapters under `com.kisandirect.common.integration`:
+- **SMS OTP:** Set `ENABLE_MOCK_OTP=false` and implement `SmsOtpService` (MSG91 / Twilio / AWS SNS).
+- **Payments:** Implement `PaymentService` with `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET`.
+- **Image Uploads:** Implement `StorageService` with `AWS_S3_BUCKET` + `AWS_CLOUDFRONT_DOMAIN`.
+- **Regional Voice AI:** Implement `VoiceAiService` with `SARVAM_AI_API_KEY`.
 
 ## Modular Backend Packages
 - `auth`: OTP login, JWT rotation, user profile, farmer verification profile, public masked farmer endpoint

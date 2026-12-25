@@ -16,6 +16,7 @@ public class AppProperties {
     private Storage storage = new Storage();
     private Payment payment = new Payment();
     private Voice voice = new Voice();
+    private String bootstrapAdminPhone = "";
 
     @Data
     public static class Jwt {

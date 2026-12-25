@@ -53,6 +53,7 @@ management:
       show-details: when_authorized
 
 app:
+  bootstrap-admin-phone: ${BOOTSTRAP_ADMIN_PHONE:}
   jwt:
     secret: ${JWT_SECRET:KisanDirectDevSecretKeyMustBeAtLeast32BytesLongForHS256!}
     access-token-expiration-ms: ${JWT_ACCESS_EXP_MS:900000}       # 15 minutes

@@ -285,19 +285,33 @@ function HomePageContent() {
         !error && (
           <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">
             <p className="text-base font-bold text-stone-800">{t("noResults")}</p>
-            <p className="mt-1 text-sm text-stone-500">{t("expandHint")}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setRadiusKm(500);
-                setCategory("ALL");
-                setQuery("");
-                setMaxPrice(null);
-              }}
-              className="mt-4 min-h-[44px] rounded-xl bg-emerald-900 px-5 text-sm font-bold text-white"
-            >
-              Show All Andhra &amp; Telangana Farms
-            </button>
+            <p className="mt-1 text-sm text-stone-500">
+              {radiusKm < 500 || category !== "ALL" || query
+                ? t("expandHint")
+                : "No live farm produce listed yet. Sign up as a Farmer to publish the first harvest!"}
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {(radiusKm < 500 || category !== "ALL" || query || maxPrice != null) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRadiusKm(500);
+                    setCategory("ALL");
+                    setQuery("");
+                    setMaxPrice(null);
+                  }}
+                  className="min-h-[44px] rounded-xl bg-emerald-900 px-5 text-sm font-bold text-white"
+                >
+                  Clear Filters
+                </button>
+              )}
+              <a
+                href="/login"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-orange-600 px-5 text-sm font-bold text-white"
+              >
+                Sign Up as Farmer
+              </a>
+            </div>
           </div>
         )
       )}

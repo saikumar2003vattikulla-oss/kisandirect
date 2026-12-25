@@ -44,6 +44,7 @@ export default function FarmerDashboardPage() {
   const [wholesaleMoq, setWholesaleMoq] = useState("");
   const [availableQuantity, setAvailableQuantity] = useState("100");
   const [unit, setUnit] = useState<ProductUnit>("KG");
+  const [imageUrl, setImageUrl] = useState("");
   const [description, setDescription] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -172,13 +173,14 @@ export default function FarmerDashboardPage() {
           wholesaleMoq: wholesaleMoq ? Number(wholesaleMoq) : null,
           availableQuantity: Number(availableQuantity),
           unit,
-          imageUrls: [],
+          imageUrls: imageUrl.trim() ? [imageUrl.trim()] : [],
           publishImmediately: true,
         }),
       });
       setCropNameEn("");
       setCropNameTe("");
       setCropNameTa("");
+      setImageUrl("");
       setDescription("");
       await loadAll();
     } catch (err) {
@@ -245,12 +247,12 @@ export default function FarmerDashboardPage() {
         </button>
       </div>
 
-      {/* Voice Input Panel (Sarvam AI Placeholder + Browser Mic) */}
+      {/* Voice Input Panel */}
       {voiceOpen && (
         <div className="rounded-2xl border-2 border-orange-300 bg-orange-50/70 p-4 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-extrabold text-orange-900">
             <Sparkles className="h-4 w-4" />
-            Sarvam AI Regional Voice Listing (Stub)
+            Voice Listing Assistant
           </div>
           <p className="mt-1 text-xs text-orange-800">{t("voiceDraftNote")}</p>
 
@@ -499,6 +501,14 @@ export default function FarmerDashboardPage() {
                 className="min-h-[44px] rounded-xl border border-stone-300 px-3 text-sm"
               />
             </div>
+
+            <input
+              type="url"
+              placeholder="Photo URL (optional, https://...)"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+              className="min-h-[44px] w-full rounded-xl border border-stone-300 px-3 text-sm"
+            />
 
             <textarea
               rows={2}
