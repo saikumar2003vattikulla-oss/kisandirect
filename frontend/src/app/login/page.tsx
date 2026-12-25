@@ -184,6 +184,7 @@ export default function LoginPage() {
       setOtp(res.devOtpHint ?? "");
       setStep("otp");
     } catch (err) {
+      console.error("[Send OTP failed]", err);
       if (err instanceof ApiError) {
         if (err.status === 409) {
           setSwitchPrompt("SIGNIN");
@@ -191,6 +192,8 @@ export default function LoginPage() {
           setSwitchPrompt("SIGNUP");
         }
         setError(err.message);
+      } else if (err instanceof Error && err.message) {
+        setError(`Request failed: ${err.message}`);
       } else {
         setError("Network error while sending OTP. Please check your connection and try again.");
       }

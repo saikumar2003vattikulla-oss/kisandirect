@@ -1,5 +1,6 @@
-const API_BASE =
+const RAW_API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
+const API_BASE = RAW_API_BASE.replace(/\/+$/, "");
 
 export class ApiError extends Error {
   status: number;
@@ -84,10 +85,23 @@ export async function apiFetch<T>(
   }
 
   const text = await res.text();
-  const json = text ? JSON.parse(text) : null;
+  let json: Record<string, unknown> | null = null;
+  if (text) {
+    try {
+      json = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      json = null;
+    }
+  }
 
   if (!res.ok) {
-    throw new ApiError(res.status, json?.message ?? `Request failed (${res.status})`);
+    const serverMsg =
+      typeof json?.message === "string" && json.message.trim()
+        ? json.message
+        : text.trim() || res.statusText || "Request failed";
+    const statusLabel = res.statusText ? `${res.status} ${res.statusText}` : `${res.status}`;
+    console.error(`[API ${statusLabel}] ${options.method ?? "GET"} ${API_BASE}${path}`, text);
+    throw new ApiError(res.status, `${statusLabel}: ${serverMsg}`);
   }
 
   return json as T;
