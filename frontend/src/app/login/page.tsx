@@ -26,13 +26,6 @@ import {
 import type { UserRole } from "@/lib/types";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
-const DEMO_ACCOUNTS: { label: string; phone: string; role: UserRole }[] = [
-  { label: "Farmer (Ramesh, Medchal)", phone: "9848011111", role: "FARMER" },
-  { label: "Buyer (Priya, Hyderabad)", phone: "9000011111", role: "END_USER" },
-  { label: "Retailer (Balaji Fresh Mart)", phone: "9000022222", role: "RETAILER" },
-  { label: "Admin", phone: "9999900000", role: "ADMIN" },
-];
-
 function OtpSixBoxInput({
   value,
   onChange,
@@ -262,14 +255,6 @@ export default function LoginPage() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const handleDemoClick = (acc: (typeof DEMO_ACCOUNTS)[number]) => {
-    setMode("SIGNIN");
-    setCountryCode("+91");
-    setPhoneInput(acc.phone);
-    setRole(acc.role);
-    void requestOtp(`+91${acc.phone}`, "SIGNIN", false);
   };
 
   return (
@@ -520,26 +505,6 @@ export default function LoginPage() {
             </div>
           </form>
         )}
-      </div>
-
-      {/* Quick Demo Buttons */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-4">
-        <p className="mb-2.5 text-xs font-bold uppercase tracking-wide text-stone-500">
-          {t("quickDemo")}
-        </p>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {DEMO_ACCOUNTS.map((acc) => (
-            <button
-              key={acc.phone}
-              type="button"
-              onClick={() => handleDemoClick(acc)}
-              className="min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3 text-left text-xs font-bold text-stone-800 transition hover:border-emerald-700 hover:bg-emerald-50"
-            >
-              <div>{acc.label}</div>
-              <div className="text-[11px] font-medium text-stone-500">+91 {acc.phone}</div>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

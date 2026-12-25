@@ -148,22 +148,24 @@ public class AuthService {
         otpRepository.save(otpRecord);
 
         boolean isNewUser = false;
+        String adminPhoneCfg = props.getBootstrapAdminPhone();
+        boolean isBootstrapAdmin = adminPhoneCfg != null
+                && !adminPhoneCfg.isBlank()
+                && normalizedPhone.equals(PhoneMasker.normalizeIndianPhone(adminPhoneCfg));
+
         if (user == null) {
             if (req.fullName() == null || req.fullName().isBlank()) {
                 throw new BadRequestException("Full name is required to create an account.");
             }
             isNewUser = true;
-            UserRole assignedRole = (req.role() == null || req.role() == UserRole.ADMIN)
-                    ? UserRole.END_USER
-                    : req.role();
+            UserRole assignedRole = isBootstrapAdmin
+                    ? UserRole.ADMIN
+                    : ((req.role() == null || req.role() == UserRole.ADMIN) ? UserRole.END_USER : req.role());
             user = User.builder()
                     .phone(normalizedPhone)
                     .fullName(req.fullName().trim())
                     .role(assignedRole)
                     .preferredLanguage(req.preferredLanguage() != null ? req.preferredLanguage() : "en")
-                    .latitude(17.3850)
-                    .longitude(78.4867)
-                    .location(GeoUtils.toPoint(17.3850, 78.4867))
                     .active(true)
                     .build();
             user = userRepository.save(user);
@@ -179,6 +181,9 @@ public class AuthService {
                         .build();
                 farmerProfileRepository.save(fp);
             }
+        } else if (isBootstrapAdmin && user.getRole() != UserRole.ADMIN) {
+            user.setRole(UserRole.ADMIN);
+            user = userRepository.save(user);
         }
 
         return issueTokens(user, isNewUser);

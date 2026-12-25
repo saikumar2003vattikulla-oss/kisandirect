@@ -351,12 +351,12 @@ function resolveHelpIntent(rawQuery: string, ctx: AssistantContext): AssistantRe
 
   if (q.includes("bulk") || q.includes("wholesale") || q.includes("moq") || q.includes("retailer")) {
     return {
-      text: "Listings with wholesale rates show a 'Bulk rate' badge. Sign in with a Retailer account (demo: 9000022222, OTP 123456) and toggle 'Wholesale / Bulk' on the product page to order at bulk MOQ pricing.",
+      text: "Listings with wholesale rates show a 'Bulk rate' badge. Sign up or sign in with a Retailer account and toggle 'Wholesale / Bulk' on the product page to order at bulk MOQ pricing.",
       actions: [
         { label: "Browse Market", href: "/" },
-        { label: "Login / Switch Account", href: "/login" },
+        { label: "Login / Sign Up", href: "/login" },
       ],
-      suggestions: ["Cheapest vegetables", "Where are demo accounts?"],
+      suggestions: ["Cheapest vegetables", "How do I update my location?"],
     };
   }
 
@@ -396,15 +396,14 @@ function resolveHelpIntent(rawQuery: string, ctx: AssistantContext): AssistantRe
   if (
     q.includes("login") ||
     q.includes("otp") ||
-    q.includes("demo") ||
     q.includes("account") ||
     q.includes("contact") ||
     q.includes("phone") ||
     q.includes("seller")
   ) {
     return {
-      text: "For privacy (DPDP Act), seller phone numbers are masked publicly (e.g., +91 ******1111). Local dev OTP is 123456. Demo accounts: Farmer 9848011111, Buyer 9000011111, Retailer 9000022222, Admin 9999900000.",
-      actions: [{ label: "Go to Login", href: "/login" }],
+      text: "For privacy (DPDP Act), seller phone numbers are masked publicly (e.g., +91 ******1234). Sign Up with your mobile number, choose your role (Buyer, Retailer, or Farmer), and verify the 6-digit OTP to get started.",
+      actions: [{ label: "Go to Login / Sign Up", href: "/login" }],
       suggestions: ["Tomatoes under ₹40", "Crops near Medchal"],
     };
   }
