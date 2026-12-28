@@ -7,7 +7,11 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.kisandirect.common.util.PageResponse;
 import com.kisandirect.product.dto.ProductDtos.ProductResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
+import org.springframework.cache.annotation.CachingConfigurer;
+import org.springframework.cache.interceptor.CacheErrorHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
@@ -19,9 +23,10 @@ import org.springframework.data.redis.serializer.RedisSerializationContext;
 
 import java.time.Duration;
 
+@Slf4j
 @Configuration
 @RequiredArgsConstructor
-public class RedisConfig {
+public class RedisConfig implements CachingConfigurer {
 
     private final AppProperties props;
 
@@ -51,5 +56,34 @@ public class RedisConfig {
                 .cacheDefaults(defaultConfig)
                 .withCacheConfiguration("product_search", productSearchConfig)
                 .build();
+    }
+
+    /**
+     * Gracefully fall back to PostgreSQL instead of returning HTTP 500
+     * if Redis/Upstash is temporarily unreachable or times out.
+     */
+    @Override
+    public CacheErrorHandler errorHandler() {
+        return new CacheErrorHandler() {
+            @Override
+            public void handleCacheGetError(RuntimeException ex, Cache cache, Object key) {
+                log.warn("Redis cache GET failed (cache={}, key={}): {}", cache.getName(), key, ex.getMessage());
+            }
+
+            @Override
+            public void handleCachePutError(RuntimeException ex, Cache cache, Object key, Object value) {
+                log.warn("Redis cache PUT failed (cache={}, key={}): {}", cache.getName(), key, ex.getMessage());
+            }
+
+            @Override
+            public void handleCacheEvictError(RuntimeException ex, Cache cache, Object key) {
+                log.warn("Redis cache EVICT failed (cache={}, key={}): {}", cache.getName(), key, ex.getMessage());
+            }
+
+            @Override
+            public void handleCacheClearError(RuntimeException ex, Cache cache) {
+                log.warn("Redis cache CLEAR failed (cache={}): {}", cache.getName(), ex.getMessage());
+            }
+        };
     }
 }

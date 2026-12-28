@@ -1,6 +1,9 @@
-const RAW_API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
-const API_BASE = RAW_API_BASE.replace(/\/+$/, "");
+const RAW_API_BASE = (
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1"
+).replace(/\/+$/, "");
+const API_BASE = RAW_API_BASE.endsWith("/api/v1")
+  ? RAW_API_BASE
+  : `${RAW_API_BASE}/api/v1`;
 
 export class ApiError extends Error {
   status: number;
